@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeCart | Online Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fa;color:#172033}
+header{background:#10233f;color:white;padding:20px 7%}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:800;color:#fff}
+.logo span{color:#f6ae38}
+.search{display:flex;flex:1;max-width:480px}
+.search input{width:100%;padding:13px;border:0;border-radius:7px 0 0 7px;outline:none}
+.search button{padding:13px 18px;border:0;background:#f6ae38;border-radius:0 7px 7px 0;cursor:pointer}
+.cart{color:white;font-weight:bold}
+.hero{margin:25px auto;background:#173c66;color:white;padding:55px 7%;border-radius:14px;max-width:1200px}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{line-height:1.6;color:#dce6f3}
+.hero button{margin-top:22px;padding:13px 24px;background:#f6ae38;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:15px 20px}
+h2{margin:28px 0 18px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}
+.category{background:white;padding:18px 8px;text-align:center;border-radius:10px;cursor:pointer;border:1px solid #e8edf3}
+.category:hover,.category.active{border:2px solid #f6ae38;background:#fff9ec}
+.category div{font-size:28px;margin-bottom:9px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.product{background:white;border-radius:12px;padding:17px;box-shadow:0 3px 12px #0000000a}
+.product .photo{height:135px;background:#edf2f7;border-radius:9px;display:grid;place-items:center;font-size:65px}
+.product h3{font-size:16px;margin:13px 0 8px}
+.price{font-weight:bold;color:#173c66;font-size:19px}
+.product button{width:100%;margin-top:13px;padding:11px;background:#102f53;color:white;border:0;border-radius:6px;cursor:pointer}
+.product button:hover{background:#f0a52c;color:#14233b}
+.info{margin:35px 0;background:white;padding:25px;border-radius:12px;line-height:1.8}
+footer{text-align:center;background:#10233f;color:white;padding:28px;margin-top:40px;line-height:2}
+#cart-count{background:#f6ae38;color:#14233b;padding:4px 8px;border-radius:20px}
+.empty{padding:20px;color:#667085}
+@media(max-width:600px){
+ header{padding:17px}
+ .hero{margin:15px;padding:35px 22px}
+ .hero h1{font-size:29px}
+ main{padding:10px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product{padding:10px}
+ .product .photo{height:105px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">Prime<span>Cart</span></div>
+  <div class="search">
+   <input id="search" placeholder="Search products...">
+   <button onclick="renderProducts()">Search</button>
+  </div>
+  <div class="cart">🛒 Cart <span id="cart-count">0</span></div>
+ </div>
+</header>
+
+<section class="hero">
+ <h1>Welcome to PrimeCart</h1>
+ <p>Your world of shopping, all in one place.<br>
+ Discover products from different sellers across Somalia.</p>
+ <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+  Start Shopping →
+ </button>
+</section>
+
+<main>
+ <h2>Shop by Category</h2>
+ <div class="categories">
+  <div class="category active" onclick="filterCategory('All',this)"><div>🛍️</div>All Products</div>
+  <div class="category" onclick="filterCategory('Electronics',this)"><div>📱</div>Electronics</div>
+  <div class="category" onclick="filterCategory('Fashion',this)"><div>👕</div>Fashion</div>
+  <div class="category" onclick="filterCategory('Home',this)"><div>🏠</div>Home</div>
+  <div class="category" onclick="filterCategory('Beauty',this)"><div>💄</div>Beauty</div>
+  <div class="category" onclick="filterCategory('Sports',this)"><div>⚽</div>Sports</div>
+ </div>
+
+ <section id="shop">
+  <h2>Featured Products</h2>
+  <div class="products" id="products"></div>
+ </section>
+
+ <section class="info">
+  <h2>Sell on PrimeCart</h2>
+  <p>Are you a business owner? PrimeCart aims to connect sellers and customers in one marketplace.</p>
+  <p>Seller registration and product listing services are coming soon.</p>
+ </section>
+
+ <section class="info">
+  <h2>Why PrimeCart?</h2>
+  <p>🌍 One marketplace for many products.</p>
+  <p>🛍️ Different shopping categories.</p>
+  <p>📱 Easy shopping on mobile and desktop.</p>
+  <p>🤝 Connecting customers and sellers.</p>
+ </section>
+</main>
+
+<footer>
+ <h2>PrimeCart</h2>
+ Your World of Shopping<br>
+ © 2026 PrimeCart. All rights reserved.
+</footer>
+
+<script>
+const items=[
+ {name:"Smartphone",price:180,category:"Electronics",emoji:"📱"},
+ {name:"Laptop",price:450,category:"Electronics",emoji:"💻"},
+ {name:"Headphones",price:25,category:"Electronics",emoji:"🎧"},
+ {name:"Men's T-Shirt",price:12,category:"Fashion",emoji:"👕"},
+ {name:"Sneakers",price:35,category:"Fashion",emoji:"👟"},
+ {name:"Handbag",price:28,category:"Fashion",emoji:"👜"},
+ {name:"Home Chair",price:65,category:"Home",emoji:"🪑"},
+ {name:"Table Lamp",price:18,category:"Home",emoji:"💡"},
+ {name:"Perfume",price:20,category:"Beauty",emoji:"🧴"},
+ {name:"Football",price:15,category:"Sports",emoji:"⚽"}
+];
+let selected="All";
+let cart=[];
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=items.filter(p=>
+  (selected==="All"||p.category===selected)&&
+  p.name.toLowerCase().includes(query)
+ );
+ document.getElementById("products").innerHTML=filtered.length?
+ filtered.map((p)=>`
+ <div class="product">
+  <div class="photo">${p.emoji}</div>
+  <h3>${p.name}</h3>
+  <p>${p.category}</p>
+  <p class="price">$${p.price}</p>
+  <button onclick="addToCart('${p.name}')">Add to Cart</button>
+ </div>`).join(""):'<p class="empty">No products found.</p>';
+}
+function filterCategory(category,element){
+ selected=category;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ element.classList.add("active");
+ renderProducts();
+}
+function addToCart(name){
+ cart.push(name);
+ document.getElementById("cart-count").textContent=cart.length;
+ alert(name+" added to your cart!");
+}
+document.getElementById("search").addEventListener("input",renderProducts);
+renderProducts();
+</script>
+</body>
+</html>
